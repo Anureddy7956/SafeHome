@@ -1,15 +1,5 @@
 # SafeHome – Smart Home Service Management System
 
-**Advanced Java Programming (BCS525C) – Project Based Learning**
-SJC Institute of Technology · Dept. of CSE · Guide: Dr. Ajay N
-
-| Name | USN |
-|---|---|
-| Anusha S | 1SJ24CS012 |
-| D N Harshita | 1SJ24CS025 |
-| D Athiya Firdos | 1SJ24CS030 |
-| Syed Imadulla | 1SJ24CS151 |
-
 SafeHome is a **website** built with Servlets, JSP and JDBC. Customers register, book home services
 (electrical, plumbing, CCTV, smart locks, AC, etc.), track bookings, rate technicians and control their
 smart devices (lights, fan, AC, door lock, camera, geyser). Admins assign technicians and manage everything.
