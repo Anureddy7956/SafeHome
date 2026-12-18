@@ -32,7 +32,7 @@ cd SafeHome
 mvn jetty:run
 ```
 
-Open **http://localhost:8080/safehome**
+Open **http://localhost:9090/safehome**
 
 | Role | Email | Password |
 |---|---|---|
@@ -42,6 +42,32 @@ Open **http://localhost:8080/safehome**
 (Other demo customers: `harshita@safehome.com`, `athiya@safehome.com`, `imad@safehome.com` – password `demo123`.)
 
 Press `Ctrl + C` to stop the server.
+
+### 2a. Open it on any device (phone, tablet, other laptop) – Cloudflare Tunnel
+
+Needs `cloudflared` installed. No Cloudflare account is required.
+
+```bash
+make dev
+```
+
+This starts the app **and** a Cloudflare tunnel in one terminal and prints:
+
+```
+  Local:      http://localhost:9090/safehome
+  Same Wi-Fi: http://<your-lan-ip>:9090/safehome
+  Public:     https://<random-words>.trycloudflare.com/safehome   <- open on any device
+```
+
+`Ctrl + C` stops both. The public URL changes every time you run `make dev`.
+Logs are written to `target/dev-logs/`.
+
+Other targets: `make run` (app only), `make tunnel` (tunnel only), `make build`, `make clean`.
+Use another port with `make dev PORT=9191`.
+
+**Fixed URL (optional):** create a named tunnel in the Cloudflare Zero Trust dashboard
+(*Networks → Tunnels → Create*), point its public hostname to `http://localhost:9090`, and run
+`make dev TUNNEL_TOKEN=<token>`.
 
 ## 3. Run in Eclipse with Tomcat 9 (alternative)
 
@@ -134,5 +160,5 @@ SafeHome/
 
 ## 9. Troubleshooting
 
-* **Port 8080 in use** – run `mvn jetty:run -Djetty.http.port=9090` and open http://localhost:9090/safehome
+* **Port 9090 in use** – run `make dev PORT=9191` (or `mvn jetty:run -Djetty.http.port=9191`) and open http://localhost:9191/safehome
 * **"Database may be already in use"** – make sure every connection URL keeps `AUTO_SERVER=TRUE`, or stop old Java processes.
